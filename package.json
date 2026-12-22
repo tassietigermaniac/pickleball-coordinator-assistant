@@ -1,0 +1,48 @@
+{
+  "name": "pickleball-app",
+  "version": "1.0.0",
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "simulate": "node scripts/simulate-rounds.js"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~55.0.9",
+    "@react-navigation/bottom-tabs": "^6.6.1",
+    "@react-navigation/native": "^6.1.18",
+    "expo": "~55.0.0",
+    "expo-asset": "~55.0.12",
+    "expo-constants": "~55.0.11",
+    "expo-dev-client": "~55.0.23",
+    "expo-file-system": "~55.0.15",
+    "expo-font": "~55.0.6",
+    "expo-secure-store": "~55.0.11",
+    "expo-sharing": "~55.0.17",
+    "expo-sqlite": "~55.0.13",
+    "expo-status-bar": "~55.0.5",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-native": "0.83.4",
+    "react-native-safe-area-context": "~5.6.2",
+    "react-native-screens": "~4.23.0",
+    "react-native-web": "^0.21.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.0",
+    "@types/react": "~19.2.10",
+    "babel-plugin-module-resolver": "^5.0.3",
+    "typescript": "^5.3.0",
+    "xlsx": "^0.18.5"
+  },
+  "overrides": {
+    "@xmldom/xmldom": "^0.8.13",
+    "brace-expansion": "^5.0.6",
+    "postcss": "^8.5.10",
+    "ws": "^8.20.1"
+  }
+}

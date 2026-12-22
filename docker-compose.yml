@@ -1,0 +1,36 @@
+services:
+  pickleball:
+    build: .
+    container_name: pickleball-app
+    restart: unless-stopped
+    ports:
+      # Change the left side to use a different host port. To expose it only to
+      # a reverse proxy on the same machine, use "127.0.0.1:3001:3001".
+      - "${HOST_PORT:-3001}:3001"
+    volumes:
+      - pickleball-data:/app/data
+    environment:
+      # REQUIRED: set these in .env (see .env.example).
+      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET in .env}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}"
+      PORT: "3001"
+      DEFAULT_CLUB_NAME: "${DEFAULT_CLUB_NAME:-My Club}"
+      PUBLIC_APP_URL: "${PUBLIC_APP_URL:-http://localhost:3001}"
+      ALLOWED_ORIGIN: "${ALLOWED_ORIGIN:-}"
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+      API_RATE_LIMIT_MAX: "${API_RATE_LIMIT_MAX:-2000}"
+      LOGIN_RATE_LIMIT_MAX: "${LOGIN_RATE_LIMIT_MAX:-30}"
+      LOGIN_SOURCE_ACCOUNT_RATE_LIMIT_MAX: "${LOGIN_SOURCE_ACCOUNT_RATE_LIMIT_MAX:-5}"
+      LOGIN_ACCOUNT_RATE_LIMIT_MAX: "${LOGIN_ACCOUNT_RATE_LIMIT_MAX:-50}"
+      MESSAGING_ENABLED: "${MESSAGING_ENABLED:-false}"
+      NOTIFICATIONS_ENABLED: "${NOTIFICATIONS_ENABLED:-false}"
+      ADMIN_RESET_ENABLED: "${ADMIN_RESET_ENABLED:-false}"
+      RESEND_API_KEY: "${RESEND_API_KEY:-}"
+      RESEND_FROM: "${RESEND_FROM:-}"
+      ACCESS_REQUEST_EMAIL: "${ACCESS_REQUEST_EMAIL:-}"
+      EMAIL_VERIFY_TOKEN_MINUTES: "${EMAIL_VERIFY_TOKEN_MINUTES:-1440}"
+      PASSWORD_RESET_EMAIL_COOLDOWN_MINUTES: "${PASSWORD_RESET_EMAIL_COOLDOWN_MINUTES:-15}"
+      PERSONAL_STATS_EMAIL_MATCH_LIMIT: "${PERSONAL_STATS_EMAIL_MATCH_LIMIT:-200}"
+
+volumes:
+  pickleball-data:

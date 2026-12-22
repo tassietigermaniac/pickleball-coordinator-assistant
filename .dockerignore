@@ -1,0 +1,51 @@
+**/node_modules
+android
+ios
+.expo
+dist
+**/.git
+docs
+**/*.md
+
+# Credentials and local databases, including under server/.
+**/.env
+**/.env.*
+!.env.example
+**/.npmrc
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+server/data
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/backups
+
+# Browser sign-in state and test artifacts.
+**/tests
+**/.auth
+**/auth.json
+**/auth.*.json
+**/storage-state*.json
+**/storageState*.json
+**/test-results
+**/playwright-report
+**/blob-report
+**/output
+
+# Local tooling and workspace files.
+**/.claude
+**/.codex
+**/.codex-worktrees
+**/.superpowers
+**/.playwright-mcp
+**/.release-locked-pairs
+**/.mcp.json
+Pickleball App Redesign
+CODEXTOREAD.txt
+codexchanges
+followuptasks
